@@ -1,10 +1,11 @@
 import { DrizzleRecordBundle } from '@credo-ts/drizzle-storage'
 
+import { messageRecordDrizzleRecord } from './messageRecord/index.js'
 import { pushNotificationsFcmDrizzleRecord } from './pushNotificationsFcm/index.js'
 
 export const mediatorBundle = {
   name: 'didcomm-mediator-credo',
-  records: [pushNotificationsFcmDrizzleRecord],
+  records: [pushNotificationsFcmDrizzleRecord, messageRecordDrizzleRecord],
   migrations: {
     postgres: {
       schemaPath: `${import.meta.dirname}/../../build/drizzle/postgres.js`,

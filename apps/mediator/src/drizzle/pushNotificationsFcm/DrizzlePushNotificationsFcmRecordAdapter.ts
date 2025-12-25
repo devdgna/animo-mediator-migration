@@ -1,4 +1,4 @@
-import { JsonTransformer, TagsBase } from '@credo-ts/core'
+import { AgentContext, JsonTransformer, TagsBase } from '@credo-ts/core'
 
 import { BaseDrizzleRecordAdapter, DrizzleAdapterRecordValues, DrizzleDatabase } from '@credo-ts/drizzle-storage'
 import { PushNotificationsFcmRecord } from '../../push-notifications/fcm/repository/PushNotificationsFcmRecord.js'
@@ -19,6 +19,14 @@ export class DrizzlePushNotificationsFcmRecordAdapter extends BaseDrizzleRecordA
       { postgres: postgres.pushNotificationsFcm, sqlite: sqlite.pushNotificationsFcm },
       PushNotificationsFcmRecord
     )
+  }
+
+  public override async insert(agentContext: AgentContext, record: PushNotificationsFcmRecord): Promise<void> {
+    // Handle records with missing createdAt (legacy data migration)
+    if (!record.createdAt) {
+      record.createdAt = new Date()
+    }
+    return super.insert(agentContext, record)
   }
 
   public getValues(record: PushNotificationsFcmRecord) {
